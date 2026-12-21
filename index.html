@@ -15,6 +15,25 @@
 </script>
 <meta name="color-scheme" content="light" />
 <meta name="description" content="Dunify, Dehradun: websites from ₹2,999 so customers find you on Google, WhatsApp Booking + Maps for ₹2,999 — reservations and pickup preorders with no commission, WhatsApp Business and Google Maps setup included, optional proper AI chatbot add-on at ₹300/month plus WhatsApp API charges at actuals — a complete cafe redesign plan for ₹3,999, social media reels at ₹300 per reel made from your photos and videos and posted on your account, cafe branding and menus. See a free sample, look at our plans, or make your own plan with your own budget." />
+<!--
+  DUNIFY ANALYTICS (added 21 Dec 2026, no account / no signup needed)
+  Counts are stored by the free Abacus counter service; the tracking code
+  is the last script block in the page. It records only anonymous counts:
+  total visits, visits per day, which screens were opened, WhatsApp clicks,
+  phone vs computer, and which cafe link was opened. No names, no IP
+  addresses, no location.
+
+  SEE THE NUMBERS:  open  https://getdunify.github.io/?visits=1
+
+  KNOW WHICH CAFE VISITED: send each cafe its own link, e.g.
+    https://getdunify.github.io/?ref=house-of-fries
+    https://getdunify.github.io/?ref=konnies-cafe
+  The dashboard shows a count per cafe link. Any new slug works too
+  (use the "check another link" box on the dashboard).
+
+  Optional later: if Dunify creates a free Google Analytics or GoatCounter
+  account, paste that snippet here and it will run alongside this counter.
+-->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235c1f2e'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23e6cfa3'%3ED%3C/text%3E%3C/svg%3E" />
 <title>Dunify — Websites, Reels &amp; Bookings for Dehradun Cafes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -3298,6 +3317,229 @@
       chip.addEventListener('click', function(){ updateOwn(true); });
     });
     updateOwn(false);
+  })();
+</script>
+
+<style>
+  /* owner analytics dashboard — only shown with ?visits=1, visitors never see it */
+  .visits-overlay{position:fixed;inset:0;z-index:200;background:var(--bg);overflow-y:auto;padding:28px 18px 64px}
+  .visits-box{max-width:860px;margin:0 auto}
+  .visits-box h2{font-size:clamp(30px,5vw,44px);color:var(--burgundy)}
+  .visits-box h3{font-size:23px;color:var(--burgundy);margin:34px 0 12px}
+  .visits-sub{color:var(--muted);font-weight:600;margin-top:10px;max-width:62ch}
+  .visits-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:24px}
+  .visits-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow-sm)}
+  .visits-card b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:38px;line-height:1;color:var(--burgundy)}
+  .visits-card span{display:block;margin-top:7px;font-weight:700;font-size:13.5px;color:var(--muted)}
+  .visits-list{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);overflow:hidden}
+  .visits-row{display:flex;align-items:baseline;gap:14px;padding:13px 18px;border-bottom:1px dashed #e6d9c3;font-weight:600}
+  .visits-row:last-child{border-bottom:0}
+  .visits-row .who{flex:1;min-width:0;overflow-wrap:anywhere}
+  .visits-row .who small{display:block;color:var(--muted);font-size:12.5px;font-family:"IBM Plex Mono",monospace;overflow-wrap:anywhere}
+  .visits-row .n{font-family:"Playfair Display",Georgia,serif;font-size:24px;color:var(--burgundy);white-space:nowrap}
+  .visits-row.zero{opacity:.55}
+  .visits-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .visits-check{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .visits-check input{flex:1 1 220px;min-height:52px;border:1px solid rgba(92,31,46,.35);border-radius:999px;padding:12px 20px;font:inherit;font-weight:600;background:var(--card);color:var(--ink)}
+  .visits-note{margin-top:30px;background:var(--mint);border:1px solid var(--line);border-radius:18px;padding:20px 22px;font-weight:600;color:#57464c}
+  .visits-note code{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--burgundy);overflow-wrap:anywhere}
+  .visits-loading{font-weight:800;color:var(--burgundy);margin-top:20px}
+</style>
+<script>
+  /* ================= Dunify analytics =================
+     Anonymous counts via the free Abacus counter (no account needed).
+     Owner view: open this site with ?visits=1
+     Per-cafe tracking: send links like ?ref=house-of-fries            */
+  (function(){
+    var NS = 'getdunify-github-io';
+    var API = 'https://abacus.jasoncameron.dev';
+    var params = new URLSearchParams(window.location.search);
+
+    function slugify(s){
+      return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '').slice(0, 40);
+    }
+    function istToday(){
+      try {
+        return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata',
+          year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      } catch (e) { return new Date().toISOString().slice(0, 10); }
+    }
+    function dayKey(offset){
+      var p = istToday().split('-');
+      var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] - offset));
+      return d.toISOString().slice(0, 10);
+    }
+    function hit(key){
+      try {
+        fetch(API + '/hit/' + NS + '/' + key, { mode: 'cors', keepalive: true })
+          .catch(function(){});
+      } catch (e) {}
+    }
+    function getCount(key){
+      return fetch(API + '/get/' + NS + '/' + key, { mode: 'cors' })
+        .then(function(r){ return r.ok ? r.json() : { value: 0 }; })
+        .then(function(j){ return (j && typeof j.value === 'number') ? j.value : 0; })
+        .catch(function(){ return null; });
+    }
+
+    /* ---------- owner dashboard ---------- */
+    if (params.has('visits')) {
+      var CAFES = [
+        ['Konnie’s Cafe', 'konnies-cafe'], ['Stories And Sips Cafe', 'stories-and-sips'],
+        ['Fine Dine Cafe', 'fine-dine-cafe'], ['Zoomies Pet Cafe', 'zoomies-pet-cafe'],
+        ['Court Side Cafe', 'court-side-cafe'], ['Pahadi Cafe', 'pahadi-cafe'],
+        ['Taste Me Cafe', 'taste-me-cafe'], ['Santushti by Punarnava', 'santushti'],
+        ['House of Fries', 'house-of-fries'], ['Nostalgic Cafe', 'nostalgic-cafe'],
+        ['Dakshin Kitchen', 'dakshin-kitchen'], ['Raazmaataaz', 'raazmaataaz']
+      ];
+      var overlay = document.createElement('div');
+      overlay.className = 'visits-overlay';
+      overlay.innerHTML =
+        '<div class="visits-box">' +
+          '<span class="sec-tag"><i></i>Dunify · owner only</span>' +
+          '<h2>Who visited the <em>website?</em></h2>' +
+          '<p class="visits-sub">Anonymous counts only — a visitor’s name or phone number ' +
+          'can never be seen. To know <strong>which cafe</strong> visited, send each cafe its own ' +
+          'link (listed below) and its count will rise here when they open it.</p>' +
+          '<p class="visits-loading" id="visitsLoading">Loading counts…</p>' +
+          '<div id="visitsBody" hidden>' +
+            '<div class="visits-cards">' +
+              '<div class="visits-card"><b id="vTotal">–</b><span>Total visits</span></div>' +
+              '<div class="visits-card"><b id="vToday">–</b><span>Visits today</span></div>' +
+              '<div class="visits-card"><b id="vWeek">–</b><span>Last 7 days</span></div>' +
+              '<div class="visits-card"><b id="vWa">–</b><span>WhatsApp clicks</span></div>' +
+            '</div>' +
+            '<h3>Which cafe opened their link?</h3>' +
+            '<div class="visits-list" id="vCafes"></div>' +
+            '<div class="visits-check">' +
+              '<input id="vCustom" type="text" placeholder="Check another link slug, e.g. new-cafe" aria-label="Link slug to check" />' +
+              '<button class="btn btn-wa" id="vCustomBtn" type="button">Check</button>' +
+            '</div>' +
+            '<p class="visits-sub" id="vCustomOut" role="status"></p>' +
+            '<h3>What did visitors look at?</h3>' +
+            '<div class="visits-list" id="vScreens"></div>' +
+            '<h3>Day by day</h3>' +
+            '<div class="visits-list" id="vDays"></div>' +
+            '<div class="visits-actions">' +
+              '<button class="btn btn-gold" id="vRefresh" type="button">Refresh counts</button>' +
+              '<a class="btn" href="' + window.location.pathname + '">Open the website</a>' +
+            '</div>' +
+            '<div class="visits-note">Send each cafe a different link, like ' +
+              '<code>https://getdunify.github.io/?ref=house-of-fries</code> — change only the ' +
+              'last part per cafe. Opening this dashboard does not count as a visit. ' +
+              'Counts started on 21 Dec 2026.</div>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(overlay);
+      document.body.style.overflow = 'hidden';
+
+      function fmt(v){ return v === null ? '—' : Number(v).toLocaleString('en-IN'); }
+      function row(label, sub, value){
+        return '<div class="visits-row' + (value === 0 ? ' zero' : '') + '">' +
+          '<span class="who">' + label + (sub ? '<small>' + sub + '</small>' : '') + '</span>' +
+          '<span class="n">' + fmt(value) + '</span></div>';
+      }
+      function load(){
+        document.getElementById('visitsLoading').hidden = false;
+        var jobs = [];
+        function job(key){ jobs.push(key); return jobs.length - 1; }
+        var iTotal = job('visits'), iWa = job('whatsapp-click');
+        var iMobile = job('device-mobile'), iDesktop = job('device-desktop');
+        var dayIdx = [], cafeIdx = [], screenIdx = [];
+        for (var d = 0; d < 7; d++) dayIdx.push(job('visits-' + dayKey(d)));
+        CAFES.forEach(function(c){ cafeIdx.push(job('ref-' + c[1])); });
+        [['Sample page', 'screen-sample'], ['Plans page', 'screen-plans'],
+         ['Make your own plan', 'screen-own'], ['Info page', 'screen-info']]
+          .forEach(function(s){ screenIdx.push(job(s[1])); });
+
+        /* fetch in small batches so the free counter’s rate limit is respected */
+        var results = new Array(jobs.length), at = 0;
+        function batch(){
+          var slice = jobs.slice(at, at + 5), base = at;
+          at += slice.length;
+          return Promise.all(slice.map(function(k, i){
+            return getCount(k).then(function(v){ results[base + i] = v; });
+          })).then(function(){
+            if (at < jobs.length) {
+              return new Promise(function(r){ setTimeout(r, 650); }).then(batch);
+            }
+          });
+        }
+        batch().then(function(){
+          document.getElementById('visitsLoading').hidden = true;
+          document.getElementById('visitsBody').hidden = false;
+          document.getElementById('vTotal').textContent = fmt(results[iTotal]);
+          document.getElementById('vToday').textContent = fmt(results[dayIdx[0]]);
+          var week = 0, weekKnown = false;
+          dayIdx.forEach(function(i){ if (results[i] !== null) { week += results[i]; weekKnown = true; } });
+          document.getElementById('vWeek').textContent = weekKnown ? fmt(week) : '—';
+          document.getElementById('vWa').textContent = fmt(results[iWa]);
+
+          var cafes = CAFES.map(function(c, i){ return { name: c[0], slug: c[1], v: results[cafeIdx[i]] }; })
+            .sort(function(a, b){ return (b.v || 0) - (a.v || 0); });
+          document.getElementById('vCafes').innerHTML = cafes.map(function(c){
+            return row(c.name, 'getdunify.github.io/?ref=' + c.slug, c.v);
+          }).join('');
+
+          var screens = [['Sample page', 0], ['Plans page', 1], ['Make your own plan', 2], ['Info page', 3]];
+          document.getElementById('vScreens').innerHTML =
+            screens.map(function(s){ return row(s[0], '', results[screenIdx[s[1]]]); }).join('') +
+            row('On a phone', '', results[iMobile]) +
+            row('On a computer', '', results[iDesktop]);
+
+          document.getElementById('vDays').innerHTML = dayIdx.map(function(idx, d){
+            var label = d === 0 ? 'Today' : d === 1 ? 'Yesterday' : dayKey(d);
+            return row(label, d < 2 ? dayKey(d) : '', results[idx]);
+          }).join('');
+        });
+      }
+      load();
+      document.getElementById('vRefresh').addEventListener('click', load);
+      document.getElementById('vCustomBtn').addEventListener('click', function(){
+        var slug = slugify(document.getElementById('vCustom').value);
+        var out = document.getElementById('vCustomOut');
+        if (!slug) { out.textContent = 'Type a slug first, e.g. new-cafe.'; return; }
+        out.textContent = 'Checking ?ref=' + slug + ' …';
+        getCount('ref-' + slug).then(function(v){
+          out.textContent = 'Link ?ref=' + slug + ' has been opened ' +
+            (v === null ? '— (could not load, try again)' : fmt(v) + (v === 1 ? ' time.' : ' times.'));
+        });
+      });
+      return;
+    }
+
+    /* ---------- count a real visit ---------- */
+    var host = window.location.hostname;
+    if (navigator.webdriver || navigator.doNotTrack === '1' ||
+        host === 'localhost' || host === '127.0.0.1') return;
+
+    hit('visits');
+    hit('visits-' + istToday());
+    hit(window.matchMedia('(max-width: 767px)').matches ? 'device-mobile' : 'device-desktop');
+
+    var ref = slugify(params.get('ref') || params.get('utm_source'));
+    if (ref) hit('ref-' + ref);
+
+    /* which screens they opened (once per screen per visit) */
+    var seen = { home: true };
+    new MutationObserver(function(){
+      var s = document.body.getAttribute('data-screen');
+      if (s && !seen[s]) { seen[s] = true; hit('screen-' + s); }
+    }).observe(document.body, { attributes: true, attributeFilter: ['data-screen'] });
+
+    /* WhatsApp clicks — the closest thing to a lead */
+    var lastWa = 0;
+    document.addEventListener('click', function(e){
+      var a = e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
+      var sendBtn = e.target.closest ?
+        e.target.closest('#sendPlan, #quizSend, #quizCall, #ownSend, #ownCallback') : null;
+      if (!a && !sendBtn) return;
+      var now = Date.now();
+      if (now - lastWa < 1500) return;
+      lastWa = now;
+      hit('whatsapp-click');
+    }, true);
   })();
 </script>
 </body>
