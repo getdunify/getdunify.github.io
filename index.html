@@ -14,7 +14,7 @@
   })();
 </script>
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Dunify, Dehradun: websites from ₹2,999 so customers find you on Google, WhatsApp Booking + Maps for ₹2,999 — reservations and pickup preorders with no commission, WhatsApp Business and Google Maps setup included, optional proper AI chatbot add-on at ₹300/month plus WhatsApp API charges at actuals — a complete cafe redesign plan for ₹3,999, social media reels at ₹300 per reel made from your photos and videos and posted on your account, cafe branding and menus. See a free sample, look at our plans, or make your own plan with your own budget." />
+<meta name="description" content="Dunify, Dehradun: websites from ₹2,999 so customers find you on Google, WhatsApp Booking + Maps for ₹2,999 — reservations and pickup preorders with no commission, WhatsApp Business and Google Maps setup included, optional proper AI chatbot add-on at ₹300/month plus WhatsApp API charges at actuals — a complete cafe redesign plan for ₹3,999, social media reels at ₹300 per reel made from your photos and videos and posted on your account, cafe branding and menus, staff clothing with print included — normal and oversized T-shirts ₹599, polo ₹699, full-sleeve ₹799, caps ₹499, hoodies and jackets at custom prices. See a free sample, look at our plans, or make your own plan with your own budget." />
 <!--
   DUNIFY ANALYTICS (added 21 Dec 2026, no account / no signup needed)
   Counts are stored by the free Abacus counter service; the tracking code
@@ -431,6 +431,16 @@
   .spec-grid div{background:rgba(250,246,239,.07);border:1px solid rgba(230,207,163,.3);border-radius:16px;padding:15px 17px}
   .spec-grid b{display:block;color:var(--gold-soft);font-family:"Playfair Display",Georgia,serif;font-size:19px}
   .spec-grid span{color:#e8d9d2;font-size:14px;font-weight:600}
+  .cloth-list{margin-top:24px;background:rgba(250,246,239,.07);border:1px solid rgba(230,207,163,.4);border-radius:18px;padding:20px}
+  .cloth-list h4{font-family:"Playfair Display",Georgia,serif;font-size:23px;color:#fff;margin:0 0 6px}
+  .cloth-list>p{color:#e8d9d2;font-size:14.5px;font-weight:700;margin-bottom:12px}
+  .cloth-list ul{list-style:none;margin:0;padding:0}
+  .cloth-list li{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(230,207,163,.35);font-weight:700}
+  .cloth-list li:last-child{border-bottom:0}
+  .cloth-list .dots{flex:1;border-bottom:2px dotted rgba(230,207,163,.45);min-width:14px}
+  .cloth-list b{font-family:"IBM Plex Mono",monospace;color:var(--gold-soft);white-space:nowrap}
+  .cloth-list small{display:block;color:#dcc8c2;font-size:13px;font-weight:600}
+  .type-select{font:inherit;font-size:16px;font-weight:700;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);max-width:100%}
 
   /* all in one */
   .aio-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -1210,7 +1220,7 @@
           <div>
             <span class="stamp">Demo — not a real client</span>
             <h2 tabindex="-1" data-screen-title>Sample of <em>what?</em><br />Pick one. Watch it pop.</h2>
-            <p class="lede">Every Dunify package has a sample below — tap one and play with it. <strong>Website, Instagram, T-shirts, everything.</strong> All demo content: your real name, menu, photos and logo go in when we build yours.</p>
+            <p class="lede">Every Dunify package has a sample below — tap one and play with it. <strong>Website, Instagram, staff clothing, everything.</strong> All demo content: your real name, menu, photos and logo go in when we build yours.</p>
             <div class="hero-stats" aria-hidden="true"><span>7 playable samples</span><span>Real prices on every one</span><span>No fake clients, ever</span></div>
           </div>
           <button type="button" class="sample-hero-photo" data-sample-jump="cafe" aria-label="Open the cafe redesign before and after sample">
@@ -1219,7 +1229,7 @@
             <span class="sample-hero-photo-cap">Drag the before / after ↓</span>
           </button>
         </div>
-        <div class="sample-ticker" aria-hidden="true"><span class="track"><span>Website demo</span>✦<span>Instagram demo</span>✦<span>WhatsApp Booking + Maps</span>✦<span>T-shirt studio</span>✦<span>Before / after</span>✦<span>Menu board</span>✦<span>Proper AI chatbot add-on</span>✦<span>All-in-One</span>✦<span>Website demo</span>✦<span>Instagram demo</span>✦<span>WhatsApp Booking + Maps</span>✦<span>T-shirt studio</span>✦<span>Before / after</span>✦<span>Menu board</span>✦<span>Proper AI chatbot add-on</span>✦<span>All-in-One</span>✦</span></div>
+        <div class="sample-ticker" aria-hidden="true"><span class="track"><span>Website demo</span>✦<span>Instagram demo</span>✦<span>WhatsApp Booking + Maps</span>✦<span>Clothing studio</span>✦<span>Before / after</span>✦<span>Menu board</span>✦<span>Proper AI chatbot add-on</span>✦<span>All-in-One</span>✦<span>Website demo</span>✦<span>Instagram demo</span>✦<span>WhatsApp Booking + Maps</span>✦<span>Clothing studio</span>✦<span>Before / after</span>✦<span>Menu board</span>✦<span>Proper AI chatbot add-on</span>✦<span>All-in-One</span>✦</span></div>
       </div>
 
       <div class="sample-picker" role="group" aria-label="Choose a sample to view">
@@ -1267,9 +1277,9 @@
           <span class="pick-no" aria-hidden="true">06</span>
           <span class="pick-go" aria-hidden="true">→</span>
           <span class="pick-art art-tee">Your logo, on a tee</span>
-          <strong>Uniform T-shirts</strong>
-          <span class="sample-sub">Upload your logo, pick colour, cut &amp; size. Live price.</span>
-          <span class="pick-price">₹599 / shirt</span>
+          <strong>Staff Clothing</strong>
+          <span class="sample-sub">Tees, polo, full-sleeve, caps, hoodies &amp; jackets — logo included in the price.</span>
+          <span class="pick-price">From ₹499</span>
         </button>
         <button type="button" class="sample-pick pick-wide" data-sample="allinone" aria-pressed="false">
           <span class="pick-no" aria-hidden="true">07 · ★ Our pick</span>
@@ -1301,7 +1311,7 @@
             <div class="stage-copy">
               <span class="stage-tag">7 samples · all playable</span>
               <h3>Don&rsquo;t read about it. <em>Play with it.</em></h3>
-              <p>Message &ldquo;Hi&rdquo; in the demo WhatsApp chat and book a table. Scroll the demo Instagram. Put your own logo on a T-shirt. Drag the cafe before/after. That&rsquo;s the fastest way to know what you&rsquo;re buying.</p>
+              <p>Message &ldquo;Hi&rdquo; in the demo WhatsApp chat and book a table. Scroll the demo Instagram. Put your own logo on staff clothing. Drag the cafe before/after. That&rsquo;s the fastest way to know what you&rsquo;re buying.</p>
               <ul class="stage-points">
                 <li>Every sample labelled demo — no fake clients, ever</li>
                 <li>Real Dunify prices on every sample</li>
@@ -1611,8 +1621,8 @@
           <div class="stage-grid">
             <div class="stage-visual">
               <div class="tee-wrap">
-                <svg class="tee-svg" viewBox="0 0 320 300" role="img" aria-label="Demo uniform T-shirt preview">
-                  <path id="teeBody" d="M108 38 L58 62 L28 122 L78 140 L78 262 Q78 274 90 274 L230 274 Q242 274 242 262 L242 140 L292 122 L262 62 L212 38 Q196 66 160 66 Q124 66 108 38 Z" fill="#5c1f2e" stroke="rgba(0,0,0,.28)" stroke-width="3" stroke-linejoin="round"/>
+                <svg class="tee-svg" id="teeSvg" viewBox="0 0 320 300" role="img" aria-label="Demo T-shirt preview">
+                  <path data-garment-body id="teeBody" d="M108 38 L58 62 L28 122 L78 140 L78 262 Q78 274 90 274 L230 274 Q242 274 242 262 L242 140 L292 122 L262 62 L212 38 Q196 66 160 66 Q124 66 108 38 Z" fill="#5c1f2e" stroke="rgba(0,0,0,.28)" stroke-width="3" stroke-linejoin="round"/>
                   <path d="M108 38 Q124 66 160 66 Q196 66 212 38 Q196 82 160 82 Q124 82 108 38 Z" fill="rgba(0,0,0,.18)"/>
                   <path d="M78 140 L78 262 M242 140 L242 262" stroke="rgba(0,0,0,.14)" stroke-width="3"/>
                   <g id="teePrintDefault">
@@ -1621,25 +1631,41 @@
                     <text x="160" y="196" text-anchor="middle" class="tee-print-text" font-size="19" fill="#faf6ef">CAFE AROMA</text>
                     <text x="160" y="216" text-anchor="middle" font-size="11" letter-spacing="3" fill="#e6cfa3">DEHRADUN · DEMO</text>
                   </g>
+                  <path id="poloCollar" d="M108 38 L160 92 L212 38 L228 52 L160 116 L92 52 Z" fill="rgba(0,0,0,.32)" hidden />
+                  <path id="fullSleeves" d="M58 62 L28 122 L44 238 L78 232 L78 140 Z M262 62 L292 122 L276 238 L242 232 L242 140 Z" fill="#5c1f2e" stroke="rgba(0,0,0,.28)" stroke-width="3" stroke-linejoin="round" data-garment-body hidden />
                   <image id="teePrintImg" x="104" y="96" width="112" height="112" preserveAspectRatio="xMidYMid meet" hidden />
                 </svg>
-                <p style="font-weight:800;color:var(--gold-soft)" id="teeCaption">Burgundy · Regular fit · Size M · Custom print</p>
+                <svg class="tee-svg" id="capSvg" viewBox="0 0 320 300" role="img" aria-label="Demo custom cap preview" hidden>
+                  <path d="M62 178 Q66 78 160 72 Q254 78 258 178 Z" fill="#5c1f2e" stroke="rgba(0,0,0,.28)" stroke-width="3" data-garment-body/>
+                  <path d="M160 72 L160 178 M104 84 Q96 132 98 178 M216 84 Q224 132 222 178" stroke="rgba(0,0,0,.2)" stroke-width="3" fill="none"/>
+                  <ellipse cx="160" cy="188" rx="142" ry="30" fill="rgba(0,0,0,.3)"/>
+                  <text x="160" y="142" text-anchor="middle" class="tee-print-text alt-print-default" font-size="21" fill="#faf6ef">CAFE AROMA</text>
+                  <image class="alt-print-img" x="112" y="92" width="96" height="72" preserveAspectRatio="xMidYMid meet" hidden />
+                </svg>
+                <svg class="tee-svg" id="outerSvg" viewBox="0 0 320 300" role="img" aria-label="Demo hoodie or jacket preview" hidden>
+                  <path id="hoodPart" d="M104 58 Q160 6 216 58 Q204 104 160 104 Q116 104 104 58 Z" fill="rgba(0,0,0,.3)"/>
+                  <path d="M104 52 L54 76 L34 240 L76 246 L78 140 L78 262 Q78 274 90 274 L230 274 Q242 274 242 262 L242 140 L244 246 L286 240 L266 76 L216 52 Q196 82 160 82 Q124 82 104 52 Z" fill="#5c1f2e" stroke="rgba(0,0,0,.28)" stroke-width="3" stroke-linejoin="round" data-garment-body/>
+                  <path id="zipPart" d="M160 82 L160 274" stroke="rgba(250,246,239,.65)" stroke-width="4" stroke-dasharray="7 6" hidden/>
+                  <text x="160" y="172" text-anchor="middle" class="tee-print-text alt-print-default" font-size="21" fill="#faf6ef">CAFE AROMA</text>
+                  <image class="alt-print-img" x="108" y="112" width="104" height="92" preserveAspectRatio="xMidYMid meet" hidden />
+                </svg>
+                <p style="font-weight:800;color:var(--gold-soft)" id="teeCaption">Burgundy · Normal T-shirt (half sleeve) · Size M · Print included</p>
               </div>
               <span class="float-chip chip-a">180 GSM cotton blend<small>cheapest-best: thick, not see-through</small></span>
               <span class="float-chip chip-b">Delivered in 7–10 days<small>bulk pricing on 10+</small></span>
             </div>
             <div class="stage-copy">
-              <span class="stage-tag">Sample · Uniform T-shirts — design yours</span>
-              <h3>Your logo. <em>Your staff.</em> Proper tees.</h3>
-              <p>Play with it: pick a colour, choose the cut, upload your own print and see it on the shirt. Price updates live.</p>
+              <span class="stage-tag">Sample · Staff clothing — design yours</span>
+              <h3>Your logo. <em>Your staff.</em> Proper clothing.</h3>
+              <p>Play with it: choose the clothing, pick a colour and size, upload your own print and see it on the garment. <strong>Print is included in every price — no extra print charge.</strong> Price updates live.</p>
 
               <div class="tee-controls">
                 <fieldset>
-                  <legend>1 · Print — upload yours, or not?</legend>
+                  <legend>1 · Print — included, no extra charge</legend>
                   <div class="option-row" role="group" aria-label="Print option">
                     <button type="button" class="opt-chip" data-tee-print="upload" aria-pressed="true">Upload my logo / design</button>
                     <button type="button" class="opt-chip" data-tee-print="design" aria-pressed="false">Dunify designs it</button>
-                    <button type="button" class="opt-chip" data-tee-print="plain" aria-pressed="false">Plain tee — no design</button>
+                    <button type="button" class="opt-chip" data-tee-print="plain" aria-pressed="false">Plain — no design</button>
                   </div>
                   <div class="upload-box" id="teeUploadBox" style="margin-top:14px">
                     <label for="teeFile">⬆ Upload print / logo</label>
@@ -1661,13 +1687,17 @@
                 </fieldset>
 
                 <fieldset>
-                  <legend>3 · Cut &amp; size</legend>
-                  <div class="option-row" role="group" aria-label="Cut" style="margin-bottom:10px">
-                    <button type="button" class="opt-chip" data-tee-cut="Regular fit" aria-pressed="true">Regular fit</button>
-                    <button type="button" class="opt-chip" data-tee-cut="Oversized fit" aria-pressed="false">Oversized fit</button>
-                    <button type="button" class="opt-chip" data-tee-cut="Polo collar" aria-pressed="false">Polo collar</button>
+                  <legend>3 · Clothing — print included in the price</legend>
+                  <div class="option-row" role="group" aria-label="Clothing type" style="margin-bottom:10px">
+                    <button type="button" class="opt-chip" data-tee-type="normal" data-price="599" data-label="Normal T-shirt (half sleeve)" aria-pressed="true">Normal tee · ₹599</button>
+                    <button type="button" class="opt-chip" data-tee-type="oversized" data-price="599" data-label="Oversized T-shirt (half sleeve)" aria-pressed="false">Oversized tee · ₹599</button>
+                    <button type="button" class="opt-chip" data-tee-type="polo" data-price="699" data-label="Polo T-shirt" aria-pressed="false">Polo tee · ₹699</button>
+                    <button type="button" class="opt-chip" data-tee-type="full" data-price="799" data-label="Full-sleeve T-shirt" aria-pressed="false">Full-sleeve tee · ₹799</button>
+                    <button type="button" class="opt-chip" data-tee-type="cap" data-price="499" data-label="Cap" aria-pressed="false">Cap · ₹499</button>
+                    <button type="button" class="opt-chip" data-tee-type="hoodie" data-price="0" data-label="Hoodie" aria-pressed="false">Hoodie · custom price</button>
+                    <button type="button" class="opt-chip" data-tee-type="jacket" data-price="0" data-label="Jacket" aria-pressed="false">Jacket · custom price</button>
                   </div>
-                  <div class="option-row" role="group" aria-label="Size">
+                  <div class="option-row" role="group" aria-label="Size" id="teeSizeRow">
                     <button type="button" class="opt-chip" data-tee-size="S" aria-pressed="false">S</button>
                     <button type="button" class="opt-chip" data-tee-size="M" aria-pressed="true">M</button>
                     <button type="button" class="opt-chip" data-tee-size="L" aria-pressed="false">L</button>
@@ -1683,7 +1713,7 @@
                     <output id="teeQty" aria-label="Number of T-shirts">5</output>
                     <button type="button" id="teePlus" aria-label="One more T-shirt">+</button>
                   </span>
-                  <span class="sum"><b id="teeSum">₹4,490</b><span id="teeSumNote">5 × ₹898 · delivery included</span></span>
+                  <span class="sum"><b id="teeSum">₹2,995</b><span id="teeSumNote">5 × ₹599 · print included · delivery included</span></span>
                 </div>
               </div>
 
@@ -1691,7 +1721,21 @@
                 <div><b>180 GSM cotton blend</b><span>The cheapest-best sweet spot: thick enough to look premium and hold print, light enough for a full shift. Pre-shrunk, bio-washed so it doesn&rsquo;t fade in 3 washes.</span></div>
                 <div><b>Print that stays</b><span>Chest logo print, colours matched to your brand. Logo cleanup included — even a photo of your board works to start.</span></div>
                 <div><b>Sizes S–XXL</b><span>Mix sizes freely for the whole staff — send the breakdown on WhatsApp, we handle the rest.</span></div>
-                <div><b>₹599 / shirt</b><span>Custom print +₹299/shirt. Delivery included, 7–10 days. Ordering 10+? Ask for bulk pricing before you pay.</span></div>
+                <div><b>Print included</b><span>No extra charge for print on tees, polo, full-sleeve or caps. Delivery included, 7–10 days. Ordering 10+? Ask for bulk pricing before you pay.</span></div>
+              </div>
+
+              <div class="cloth-list">
+                <h4>Clothing prices</h4>
+                <p>Print included in every price below — nothing extra for your logo or design.</p>
+                <ul>
+                  <li><span>Normal T-shirt<small>Half sleeve</small></span><span class="dots"></span><b>₹599</b></li>
+                  <li><span>Oversized T-shirt<small>Half sleeve, same price as normal</small></span><span class="dots"></span><b>₹599</b></li>
+                  <li><span>Polo T-shirt</span><span class="dots"></span><b>₹699</b></li>
+                  <li><span>Full-sleeve T-shirt</span><span class="dots"></span><b>₹799</b></li>
+                  <li><span>Cap<small>Your logo printed on the front</small></span><span class="dots"></span><b>₹499</b></li>
+                  <li><span>Hoodie<small>Custom price — contact us</small></span><span class="dots"></span><b>Ask us</b></li>
+                  <li><span>Jacket<small>Custom price — contact us</small></span><span class="dots"></span><b>Ask us</b></li>
+                </ul>
               </div>
 
               <div class="stage-ctas">
@@ -1871,10 +1915,10 @@
           <article class="pkg" data-pkg-row="uniform">
             <span class="card-art art-tee" aria-hidden="true">Your logo, on a tee</span>
             <span class="badge">Delivered</span>
-            <h3>Uniform T-shirts</h3>
-            <p class="blurb">Your logo printed properly on good tees for the whole staff — choose exactly how many you need, delivered to your door.</p>
-            <ul><li>Custom print +₹299/shirt</li><li>Logo cleanup included</li><li>Delivery included</li><li>Size breakdown handled</li></ul>
-            <div class="price-block"><span class="amt">₹599</span><p class="per">Per T-shirt</p><p class="delivery">Delivery in <b>7–10 days</b> · bulk pricing on 10+</p></div>
+            <h3>Staff Clothing</h3>
+            <p class="blurb">Your logo printed properly for the whole staff — tees, polo, full-sleeve, caps, hoodies and jackets, delivered to your door. Print is included, no extra print charge.</p>
+            <ul><li>Normal / oversized tee (half sleeve) — ₹599</li><li>Polo tee — ₹699 · Full-sleeve tee — ₹799</li><li>Cap — ₹499</li><li>Hoodie / jacket — custom price, contact us</li><li>Logo cleanup &amp; delivery included</li></ul>
+            <div class="price-block"><span class="amt">₹599</span><p class="per">Per T-shirt · print included</p><p class="delivery">Delivery in <b>7–10 days</b> · bulk pricing on 10+</p></div>
             <button type="button" class="add-btn" data-add="uniform" data-label="Add to my plan" aria-pressed="false">Add to my plan</button>
           </article>
         </div>
@@ -1894,7 +1938,7 @@
           <h3 class="sub">Fine-tune your plan</h3>
           <div class="builder-hint">
             <p><b>Added a plan above?</b> It is already on your bill.</p>
-            <p>Options for the AI chatbot, reels, T-shirt quantity and website extras appear here when they are in your plan — set them, then send the bill on WhatsApp.</p>
+            <p>Options for the AI chatbot, reels, staff clothing and website extras appear here when they are in your plan — set them, then send the bill on WhatsApp.</p>
           </div>
 
           <div id="chatbotOpts" hidden>
@@ -1929,17 +1973,26 @@
           </div>
 
           <div id="uniformOpts" hidden>
-            <h3 class="sub">T-shirt quantity</h3>
+            <h3 class="sub">Staff clothing — type &amp; quantity</h3>
             <div class="pick-sub">
-              <span>How many shirts?</span>
-              <span class="qty" role="group" aria-label="Number of T-shirts">
-                <button type="button" id="qtyMinus" aria-label="One fewer T-shirt">−</button>
+              <label style="font-weight:800">Clothing
+                <select class="type-select" id="uniformType" aria-label="Clothing type, print included">
+                  <option value="599" data-label="Normal T-shirt (half sleeve)">Normal tee (half sleeve) — ₹599</option>
+                  <option value="599" data-label="Oversized T-shirt (half sleeve)">Oversized tee (half sleeve) — ₹599</option>
+                  <option value="699" data-label="Polo T-shirt">Polo tee — ₹699</option>
+                  <option value="799" data-label="Full-sleeve T-shirt">Full-sleeve tee — ₹799</option>
+                  <option value="499" data-label="Cap">Cap — ₹499</option>
+                </select>
+              </label>
+              <span>How many pieces?</span>
+              <span class="qty" role="group" aria-label="Number of clothing pieces">
+                <button type="button" id="qtyMinus" aria-label="One fewer piece">−</button>
                 <output id="qtyOut" aria-live="polite">0</output>
-                <button type="button" id="qtyPlus" aria-label="One more T-shirt">+</button>
+                <button type="button" id="qtyPlus" aria-label="One more piece">+</button>
               </span>
-              <label class="check"><input type="checkbox" id="printCheck" aria-label="Custom print, plus 299 rupees per shirt" /> Custom print (+₹299 per shirt)</label>
+              <span style="font-weight:800">Print included — no extra charge</span>
             </div>
-            <p class="hint" id="uniformHint">Choose the number of shirts above — nothing is charged for uniforms until you do. ₹599 per shirt, custom print +₹299 per shirt, bulk pricing on 10 or more. Send your logo file and size breakdown on WhatsApp after you confirm.</p>
+            <p class="hint" id="uniformHint">Choose the clothing and quantity above — nothing is charged until you do. Hoodies and jackets are custom priced: contact us on WhatsApp for a quote. Bulk pricing on 10 or more pieces.</p>
           </div>
 
           <div id="extrasBox" hidden>
@@ -2022,7 +2075,7 @@
                 <button type="button" class="own-chip" data-own="Social media / reels" aria-pressed="false">Social media / reels</button>
                 <button type="button" class="own-chip" data-own="Branding / logo" aria-pressed="false">Branding / logo</button>
                 <button type="button" class="own-chip" data-own="Menu redesign" aria-pressed="false">Menu redesign</button>
-                <button type="button" class="own-chip" data-own="Uniform T-shirts" aria-pressed="false">Uniform T-shirts</button>
+                <button type="button" class="own-chip" data-own="Staff clothing (tees, polo, full-sleeve, caps, hoodies, jackets)" aria-pressed="false">Staff clothing</button>
                 <button type="button" class="own-chip" data-own="Cafe redesign" aria-pressed="false">Cafe redesign</button>
                 <button type="button" class="own-chip" data-own="Something else" aria-pressed="false">Something else</button>
               </div>
@@ -2327,7 +2380,7 @@
     cafe:     { name: 'Cafe Redesign', sub: 'Complete redesign plan from your photos & dimensions — colours, board, tables, photo corner', price: 3999, type: 'one', per: 'one-time' },
     whatsapp: { name: 'WhatsApp Booking + Maps', sub: 'Reservations & pickup, no commission · greeting, catalogue, quick replies + Maps cleanup', price: 2999, type: 'one', per: 'one-time' },
     menu:     { name: 'Menu Redesign', sub: 'Print-ready PDF + Instagram posts', price: 1000, type: 'one', per: 'one-time' },
-    uniform:  { name: 'Uniform T-shirts', sub: 'Your logo, delivered · choose quantity', price: 599, type: 'unit', per: 'per shirt' }
+    uniform:  { name: 'Staff Clothing', sub: 'Print included · normal/oversized ₹599, polo ₹699, full-sleeve ₹799, cap ₹499 · hoodie/jacket custom price', price: 599, type: 'unit', per: 'per piece' }
   };
   var ORDER = ['allinone','website','social','cafe','whatsapp','menu','uniform'];
   var LOCKED_BY_ALLINONE = ['website','social','whatsapp'];
@@ -2337,6 +2390,8 @@
   var chatbot = false;
   function chatbotEligible(){ return !!(sel.whatsapp || sel.allinone); }
   function socialMonthly(){ return $('socialMonthly').checked; }
+  function uniformUnit(){ var el = $('uniformType'); return el ? parseInt(el.value, 10) : 599; }
+  function uniformLabel(){ var el = $('uniformType'); return el && el.options[el.selectedIndex] ? el.options[el.selectedIndex].getAttribute('data-label') : 'Normal T-shirt (half sleeve)'; }
   function socialIncomplete(){ return !!sel.social && !socialMonthly() && reelQty === 0; }
 
   function totals(){
@@ -2345,11 +2400,11 @@
       if (!sel[id]) return;
       var p = PACKAGES[id], amt = p.price, note = p.per;
       if (id === 'uniform'){
-        var unit = 599 + ($('printCheck').checked ? 299 : 0);
+        var unit = uniformUnit();
         amt = unit * uniformQty;
         note = uniformQty === 0
-          ? 'choose quantity · ' + money(unit) + ' per shirt'
-          : uniformQty + ' shirt' + (uniformQty > 1 ? 's' : '') + ' × ' + money(unit) + ($('printCheck').checked ? ' (incl. custom print)' : '') + (uniformQty >= 10 ? ' · bulk pricing to confirm' : '');
+          ? 'choose quantity · ' + uniformLabel() + ' · ' + money(unit) + ' per piece, print included'
+          : uniformQty + ' × ' + uniformLabel() + ' at ' + money(unit) + ' (print included)' + (uniformQty >= 10 ? ' · bulk pricing to confirm' : '');
       }
       var lineName = p.name;
       if (id === 'social'){
@@ -2418,8 +2473,8 @@
     $('extrasBox').hidden = !(sel.website && !all);
     $('qtyOut').textContent = uniformQty;
     $('uniformHint').textContent = uniformQty === 0
-      ? 'Choose the number of shirts above — nothing is charged for uniforms until you do. ₹599 per shirt, custom print +₹299 per shirt, bulk pricing on 10 or more. Send your logo file and size breakdown on WhatsApp after you confirm.'
-      : uniformQty + ' shirt' + (uniformQty > 1 ? 's' : '') + ' selected at ' + money(599 + ($('printCheck').checked ? 299 : 0)) + ' each.' + (uniformQty >= 10 ? ' Ordering 10 or more — ask us on WhatsApp for bulk pricing before you pay.' : ' Bulk pricing applies on 10 or more shirts.') + ' Send your logo file and size breakdown on WhatsApp after you confirm.';
+      ? 'Choose the clothing and quantity above — nothing is charged until you do. Print is included in the price. Hoodies and jackets are custom priced: contact us on WhatsApp for a quote. Bulk pricing on 10 or more pieces.'
+      : uniformQty + ' × ' + uniformLabel() + ' at ' + money(uniformUnit()) + ' each, print included.' + (uniformQty >= 10 ? ' Ordering 10 or more — ask us on WhatsApp for bulk pricing before you pay.' : ' Bulk pricing applies on 10 or more pieces.') + ' Send your logo file and size breakdown on WhatsApp after you confirm.';
 
     var t = totals();
     var box = $('receiptLines');
@@ -2444,7 +2499,7 @@
 
     if (t.lines.length && (socialIncomplete() || (sel.uniform && uniformQty === 0))) {
       $('stickyAmt').textContent = 'Almost there';
-      $('stickySub').textContent = socialIncomplete() ? 'choose how many reels below' : 'choose how many T-shirts below';
+      $('stickySub').textContent = socialIncomplete() ? 'choose how many reels below' : 'choose clothing quantity below';
       $('stickyBtn').textContent = 'Choose quantity ↓';
     } else if (t.lines.length && t.dueNow > 0){
       $('stickyAmt').textContent = 'Your plan: ' + money(t.dueNow);
@@ -2468,20 +2523,20 @@
     if (sel[id]) {
       delete sel[id];
       if (id === 'whatsapp' || id === 'allinone') chatbot = false;
-      if (id === 'uniform'){ uniformQty = 0; $('printCheck').checked = false; }
+      if (id === 'uniform'){ uniformQty = 0; $('uniformType').selectedIndex = 0; }
       if (id === 'social'){ reelQty = 0; $('socialPerReel').checked = true; }
       render();
       toast(PACKAGES[id].name + ' removed');
     } else {
       if (id === 'allinone') LOCKED_BY_ALLINONE.forEach(function(k){ delete sel[k]; reelQty = 0; $('socialPerReel').checked = true; });
-      if (id === 'uniform'){ uniformQty = 0; $('printCheck').checked = false; }
+      if (id === 'uniform'){ uniformQty = 0; $('uniformType').selectedIndex = 0; }
       if (id === 'social'){ reelQty = 0; $('socialPerReel').checked = true; }
       sel[id] = true;
       render();
       if (id === 'whatsapp' || id === 'allinone') openBotChoice();
       var t = totals();
       toast(id === 'uniform'
-        ? 'Uniform T-shirts added — choose how many in the bill section below'
+        ? 'Staff clothing added — choose type and quantity in the bill section below'
         : id === 'social'
           ? 'Social reels added — choose per reel (₹300) or monthly (15 for ₹4,000) in the bill section below'
           : PACKAGES[id].name + ' added · plan total ' + money(t.dueNow));
@@ -2497,7 +2552,7 @@
   ['socialPerReel','socialMonthly'].forEach(function(id){ $(id).addEventListener('change', render); });
   $('qtyMinus').addEventListener('click', function(){ uniformQty = Math.max(0, uniformQty - 1); render(); });
   $('qtyPlus').addEventListener('click', function(){ uniformQty = Math.min(200, uniformQty + 1); render(); });
-  ['printCheck','extraDomain','extraHosting','extraMgmt'].forEach(function(id){
+  ['uniformType','extraDomain','extraHosting','extraMgmt'].forEach(function(id){
     $(id).addEventListener('change', render);
   });
 
@@ -2598,7 +2653,7 @@
     var picks = Array.prototype.slice.call(document.querySelectorAll('[data-sample]'));
     var stage = $('sampleStage');
     var sampleOrder = ['website','social','cafe','whatsapp','menu','uniform','allinone'];
-    var sampleNames = { website:'1 of 7 · Website', social:'2 of 7 · Social Media', cafe:'3 of 7 · Cafe Redesign', whatsapp:'4 of 7 · WhatsApp Booking + Maps', menu:'5 of 7 · Menu Redesign', uniform:'6 of 7 · Uniform T-shirts', allinone:'7 of 7 · All-in-One ★' };
+    var sampleNames = { website:'1 of 7 · Website', social:'2 of 7 · Social Media', cafe:'3 of 7 · Cafe Redesign', whatsapp:'4 of 7 · WhatsApp Booking + Maps', menu:'5 of 7 · Menu Redesign', uniform:'6 of 7 · Staff Clothing', allinone:'7 of 7 · All-in-One ★' };
     var currentSample = 'pick';
     function openSample(id, scroll){
       currentSample = id;
@@ -2855,23 +2910,37 @@
     }
 
     /* t-shirt studio */
-    var tee = { print: 'upload', color: 'Burgundy', cut: 'Regular fit', size: 'M', qty: 5, uploaded: false };
-    function teeUnit(){ return 599 + (tee.print === 'plain' ? 0 : 299); }
+    var tee = { print: 'upload', color: 'Burgundy', type: 'normal', label: 'Normal T-shirt (half sleeve)', price: 599, size: 'M', qty: 5, uploaded: false };
     function renderTee(){
-      var unit = teeUnit(), total = unit * tee.qty;
+      var custom = tee.price === 0, total = tee.price * tee.qty;
       $('teeQty').textContent = tee.qty;
-      $('teeSum').textContent = money(total);
-      $('teeSumNote').textContent = tee.qty + ' × ' + money(unit) + (tee.print === 'plain' ? ' · plain, no print' : ' · incl. custom print') + ' · delivery included' + (tee.qty >= 10 ? ' · bulk pricing: ask before paying' : '');
-      $('teeCaption').textContent = tee.color + ' · ' + tee.cut + ' · Size ' + tee.size + ' · ' +
-        (tee.print === 'plain' ? 'No print' : tee.print === 'design' ? 'Dunify-designed print' : tee.uploaded ? 'Your uploaded print' : 'Your print (demo logo shown)');
+      $('teeSum').textContent = custom ? 'Custom price' : money(total);
+      $('teeSumNote').textContent = custom
+        ? tee.qty + ' × ' + tee.label + ' · contact us for the price'
+        : tee.qty + ' × ' + money(tee.price) + ' · print included · delivery included' + (tee.qty >= 10 ? ' · bulk pricing: ask before paying' : '');
+      $('teeCaption').textContent = tee.color + ' · ' + tee.label + (tee.type === 'cap' ? ' · Free size' : ' · Size ' + tee.size) + ' · ' +
+        (tee.print === 'plain' ? 'No print' : tee.print === 'design' ? 'Dunify-designed print (included)' : tee.uploaded ? 'Your uploaded print (included)' : 'Your print, included (demo logo shown)');
       $('teeUploadBox').hidden = tee.print !== 'upload';
-      $('teePrintDefault').style.display = (tee.print === 'plain' || (tee.print === 'upload' && tee.uploaded)) ? 'none' : '';
-      $('teePrintImg').hidden = !(tee.print === 'upload' && tee.uploaded);
-      var msg = 'Hi Dunify! I designed uniform T-shirts on your sample:\n' +
-        '• ' + tee.qty + ' shirts · ' + tee.color + ' · ' + tee.cut + ' · size ' + tee.size + ' (mix sizes to confirm)\n' +
-        '• Print: ' + (tee.print === 'plain' ? 'no print, plain tee' : tee.print === 'design' ? 'Dunify designs it' : 'I will upload my print/logo') + '\n' +
-        '• 180 GSM cotton blend · ' + money(unit) + '/shirt · total ' + money(total) + '\n' +
-        'Please confirm' + (tee.qty >= 10 ? ' bulk pricing' : '') + ' and delivery time.';
+      var showUpload = tee.print === 'upload' && tee.uploaded;
+      $('teePrintDefault').style.display = (tee.print === 'plain' || showUpload) ? 'none' : '';
+      $('teePrintImg').hidden = !showUpload;
+      Array.prototype.forEach.call(document.querySelectorAll('.alt-print-default'), function(el){ el.style.display = (tee.print === 'plain' || showUpload) ? 'none' : ''; });
+      Array.prototype.forEach.call(document.querySelectorAll('.alt-print-img'), function(el){ el.hidden = !showUpload; });
+      var isCap = tee.type === 'cap', isOuter = tee.type === 'hoodie' || tee.type === 'jacket';
+      $('teeSvg').hidden = isCap || isOuter;
+      $('capSvg').hidden = !isCap;
+      $('outerSvg').hidden = !isOuter;
+      $('poloCollar').hidden = tee.type !== 'polo';
+      $('fullSleeves').hidden = tee.type !== 'full';
+      $('hoodPart').hidden = tee.type !== 'hoodie';
+      $('zipPart').hidden = tee.type !== 'jacket';
+      $('teeSizeRow').hidden = isCap;
+      $('teeOrder').textContent = custom ? 'Ask price on WhatsApp' : 'Order these on WhatsApp';
+      var msg = 'Hi Dunify! I designed staff clothing on your sample:\n' +
+        '• ' + tee.qty + ' × ' + tee.label + ' · ' + tee.color + (isCap ? ' · free size' : ' · size ' + tee.size + ' (mix sizes to confirm)') + '\n' +
+        '• Print: ' + (tee.print === 'plain' ? 'no print, plain' : tee.print === 'design' ? 'Dunify designs it (print included)' : 'I will upload my print/logo (print included)') + '\n' +
+        (custom ? '• This is custom priced — please quote me a price.\n' : '• ' + money(tee.price) + '/piece, print included · total ' + money(total) + '\n') +
+        'Please confirm' + (!custom && tee.qty >= 10 ? ' bulk pricing' : '') + ' and delivery time.';
       $('teeOrder').href = 'https://wa.me/919410542286?text=' + encodeURIComponent(msg);
     }
     function chipGroup(attr, fn){
@@ -2883,23 +2952,24 @@
       });
     }
     chipGroup('data-tee-print', function(b){ tee.print = b.getAttribute('data-tee-print'); });
-    chipGroup('data-tee-cut', function(b){ tee.cut = b.getAttribute('data-tee-cut'); });
+    chipGroup('data-tee-type', function(b){ tee.type = b.getAttribute('data-tee-type'); tee.label = b.getAttribute('data-label'); tee.price = parseInt(b.getAttribute('data-price'), 10); });
     chipGroup('data-tee-size', function(b){ tee.size = b.getAttribute('data-tee-size'); });
     chipGroup('data-tee-color', function(b){
       tee.color = b.getAttribute('data-tee-color-name');
-      $('teeBody').setAttribute('fill', b.getAttribute('data-tee-color'));
+      Array.prototype.forEach.call(document.querySelectorAll('[data-garment-body]'), function(el){ el.setAttribute('fill', b.getAttribute('data-tee-color')); });
     });
     $('teeMinus').addEventListener('click', function(){ tee.qty = Math.max(1, tee.qty - 1); renderTee(); });
     $('teePlus').addEventListener('click', function(){ tee.qty = Math.min(200, tee.qty + 1); renderTee(); });
     $('teeFile').addEventListener('change', function(){
       var file = this.files && this.files[0];
       if (!file) return;
-      var img = $('teePrintImg');
-      img.setAttribute('href', URL.createObjectURL(file));
+      var url = URL.createObjectURL(file);
+      $('teePrintImg').setAttribute('href', url);
+      Array.prototype.forEach.call(document.querySelectorAll('.alt-print-img'), function(el){ el.setAttribute('href', url); });
       tee.uploaded = true;
-      $('teeFileNote').textContent = '✓ ' + file.name + ' is on the shirt. Looks good? Send this same file to Dunify on WhatsApp when you order — we clean it up and share a proof before printing.';
+      $('teeFileNote').textContent = '✓ ' + file.name + ' is on the garment. Looks good? Send this same file to Dunify on WhatsApp when you order — we clean it up and share a proof before printing.';
       renderTee();
-      toast('Your print is on the T-shirt');
+      toast('Your print is on the garment');
     });
     renderTee();
   })();
@@ -2921,7 +2991,7 @@
   var openQuiz;
   (function(){
     var overlay = $('quizOverlay'), body = $('quizBody'), bar = $('quizBar'), label = $('quizStepLabel');
-    var answers = {}, picked = {}, qQty = 0, qPrint = false, qReels = 0, qSocialMonthly = false, qChatbot = false, step = 0, lastFocus = null;
+    var answers = {}, picked = {}, qQty = 0, qType = 599, qTypeLabel = 'Normal T-shirt (half sleeve)', qReels = 0, qSocialMonthly = false, qChatbot = false, step = 0, lastFocus = null;
 
     var SERVICES = [
       {id:'allinone', name:'All-in-One', sub:'Everything: site + WhatsApp Booking + Maps + 15 reels/mo included', price:7999, per:'first month, then ₹6,999/mo'},
@@ -2929,7 +2999,7 @@
       {id:'social', name:'Social Media / Reels', sub:'₹300/reel from your photos/videos, posted on your account · or 15 for ₹4,000/mo', price:300, per:'per reel'},
       {id:'branding', name:'Branding', sub:'Logo + colours + full look for your business', price:0, per:'quoted on chat'},
       {id:'menu', name:'Menu Redesign', sub:'Print-ready PDF + Instagram menu posts', price:1000, per:'one-time'},
-      {id:'uniform', name:'T-shirt / Uniform Design', sub:'Your logo printed, delivered · choose quantity', price:599, per:'per shirt'},
+      {id:'uniform', name:'Staff Clothing', sub:'Print included · normal/oversized ₹599, polo ₹699, full-sleeve ₹799, cap ₹499 · hoodie/jacket custom price', price:599, per:'per piece'},
       {id:'cafe', name:'Cafe Redesign', sub:'Redesign plan from your photos & dimensions — you get it done', price:3999, per:'one-time'},
       {id:'whatsapp', name:'WhatsApp Booking + Maps', sub:'Reservations & pickup, no commission · greeting, catalogue, quick replies + Maps', price:2999, per:'one-time'}
     ];
@@ -2953,13 +3023,13 @@
     function svc(id){ for (var i=0;i<SERVICES.length;i++) if (SERVICES[i].id===id) return SERVICES[i]; }
     function pickedList(){ return SERVICES.filter(function(s){ return picked[s.id]; }); }
     function svcAmt(s){
-      if (s.id==='uniform') return qQty*(599+(qPrint?299:0));
+      if (s.id==='uniform') return qQty*qType;
       if (s.id==='social') return qSocialMonthly ? 4000 : qReels*300;
       return s.price;
     }
     function socialNote(){ return qSocialMonthly ? '15 reels/month · ₹4,000/mo, cancel anytime' : qReels+' reel'+(qReels===1?'':'s')+' × ₹300 · on your demand'; }
     function svcNote(s){ return s.id==='uniform' ? uniformNote() : s.id==='social' ? socialNote() : s.per; }
-    function uniformNote(){ return qQty+' shirts × '+money(599+(qPrint?299:0))+(qPrint?' incl. custom print':'')+(qQty>=10?' · bulk pricing to confirm':''); }
+    function uniformNote(){ return qQty+' × '+qTypeLabel+' at '+money(qType)+' (print included)'+(qQty>=10?' · bulk pricing to confirm':''); }
     function qChatbotEligible(){ return !!(picked.whatsapp || picked.allinone); }
     function total(){ return pickedList().reduce(function(a,s){ return a+svcAmt(s); },0) + (qChatbot && qChatbotEligible() ? 300 : 0); }
     function backBtn(){ return step > 0 ? '<button type="button" class="quiz-back" id="quizBack">← Back</button>' : ''; }
@@ -2991,10 +3061,15 @@
               '<span>'+esc(s.name)+'<small>'+esc(s.sub)+'</small></span>' +
               '<span class="price">'+(s.price?money(s.price):'—')+'<small>'+esc(s.per)+'</small></span></button>';
           }).join('') + '</div>' +
-          '<div class="qty-row" id="qtyRow" hidden><span>How many T-shirts?</span>' +
-            '<span class="qty" role="group" aria-label="Number of T-shirts"><button type="button" id="qQtyMinus" aria-label="One fewer">−</button><output id="qQtyOut">'+qQty+'</output><button type="button" id="qQtyPlus" aria-label="One more">+</button></span>' +
-            '<label class="check"><input type="checkbox" id="qPrintCheck" aria-label="Custom print, plus 299 rupees per shirt"> Custom print (+₹299/shirt)</label>' +
-            '<span style="font-weight:600;color:var(--muted);font-size:14px">₹599/shirt · bulk pricing on 10+</span></div>' +
+          '<div class="qty-row" id="qtyRow" hidden><span>Staff clothing:</span>' +
+            '<select class="type-select" id="qUniformType" aria-label="Clothing type, print included">' +
+            '<option value="599" data-label="Normal T-shirt (half sleeve)">Normal tee (half sleeve) — ₹599</option>' +
+            '<option value="599" data-label="Oversized T-shirt (half sleeve)">Oversized tee (half sleeve) — ₹599</option>' +
+            '<option value="699" data-label="Polo T-shirt">Polo tee — ₹699</option>' +
+            '<option value="799" data-label="Full-sleeve T-shirt">Full-sleeve tee — ₹799</option>' +
+            '<option value="499" data-label="Cap">Cap — ₹499</option></select>' +
+            '<span class="qty" role="group" aria-label="Number of clothing pieces"><button type="button" id="qQtyMinus" aria-label="One fewer">−</button><output id="qQtyOut">'+qQty+'</output><button type="button" id="qQtyPlus" aria-label="One more">+</button></span>' +
+            '<span style="font-weight:600;color:var(--muted);font-size:14px">Print included · hoodie/jacket custom price, contact us · bulk pricing on 10+</span></div>' +
           '<div class="qty-row" id="reelRow" hidden>' +
             '<label class="check"><input type="radio" name="qSocialMode" id="qSocialPer" checked> Per reel — ₹300 each</label>' +
             '<label class="check"><input type="radio" name="qSocialMode" id="qSocialMonthly"> Monthly — 15 reels for ₹4,000/mo</label>' +
@@ -3014,11 +3089,11 @@
             if (picked[id]) {
               delete picked[id];
               if (id==='whatsapp' || id==='allinone') qChatbot = false;
-              if (id==='uniform'){ qQty = 0; qPrint = false; }
+              if (id==='uniform'){ qQty = 0; qType = 599; qTypeLabel = 'Normal T-shirt (half sleeve)'; }
               if (id==='social'){ qReels = 0; qSocialMonthly = false; }
             } else {
               if (id==='allinone'){ LOCKED.forEach(function(k){ delete picked[k]; }); qReels = 0; qSocialMonthly = false; }
-              if (id==='uniform'){ qQty = 0; qPrint = false; }
+              if (id==='uniform'){ qQty = 0; qType = 599; qTypeLabel = 'Normal T-shirt (half sleeve)'; }
               if (id==='social'){ qReels = 0; qSocialMonthly = false; }
               picked[id] = true;
             }
@@ -3030,7 +3105,7 @@
         $('qBotNo').addEventListener('click', function(){ qChatbot = false; refreshServices(); });
         $('qQtyMinus').addEventListener('click', function(){ qQty=Math.max(0,qQty-1); refreshServices(); });
         $('qQtyPlus').addEventListener('click', function(){ qQty=Math.min(200,qQty+1); refreshServices(); });
-        $('qPrintCheck').addEventListener('change', function(){ qPrint = this.checked; refreshServices(); });
+        $('qUniformType').addEventListener('change', function(){ qType = parseInt(this.value, 10); qTypeLabel = this.options[this.selectedIndex].getAttribute('data-label'); refreshServices(); });
         $('qReelMinus').addEventListener('click', function(){ qReels=Math.max(0,qReels-1); refreshServices(); });
         $('qReelPlus').addEventListener('click', function(){ qReels=Math.min(200,qReels+1); refreshServices(); });
         $('qSocialPer').addEventListener('change', function(){ qSocialMonthly = false; refreshServices(); });
@@ -3040,7 +3115,7 @@
             var e=$('quizError'); e.textContent='Pick at least one thing — or tap All-in-One and we handle everything.'; e.classList.add('show'); return;
           }
           if (picked.uniform && qQty === 0) {
-            var e2=$('quizError'); e2.textContent='Choose how many T-shirts you need — tap + to add shirts, or unselect T-shirts.'; e2.classList.add('show'); $('qQtyPlus').focus(); return;
+            var e2=$('quizError'); e2.textContent='Choose how many clothing pieces you need — tap + to add pieces, or unselect Staff Clothing.'; e2.classList.add('show'); $('qQtyPlus').focus(); return;
           }
           if (picked.social && !qSocialMonthly && qReels === 0) {
             var e3=$('quizError'); e3.textContent='Choose how many reels you want at ₹300 each — tap + to add reels, switch to 15 reels for ₹4,000/month, or unselect Social.'; e3.classList.add('show'); $('qReelPlus').focus(); return;
@@ -3128,7 +3203,7 @@
       $('qBotNo').setAttribute('aria-pressed', qChatbot ? 'false' : 'true');
       $('qtyRow').hidden = !picked.uniform;
       $('qQtyOut').textContent = qQty;
-      var qp = $('qPrintCheck'); if (qp) qp.checked = qPrint;
+      var qt = $('qUniformType'); if (qt) { for (var i=0;i<qt.options.length;i++) if (qt.options[i].getAttribute('data-label') === qTypeLabel) qt.selectedIndex = i; }
       $('reelRow').hidden = !picked.social;
       $('qReelQtyWrap').hidden = qSocialMonthly;
       $('qReelOut').textContent = qReels;
